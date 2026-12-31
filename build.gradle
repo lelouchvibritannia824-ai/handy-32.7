@@ -1,0 +1,42 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+}
+
+version = '0.32.0+26.3'
+group = 'de.taschenhandy'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    include(implementation('javazoom:jlayer:1.0.1'))
+    implementation 'net.fabricmc:fabric-loader:0.19.5'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.166.2+26.3'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+// Gibt Signaturen aus dem Spiel ins Build-Log aus (Hilfe fuer die Portierung)
+tasks.register('signaturen') {
+    doLast {
+        def javap = java.util.spi.ToolProvider.findFirst('javap').get()
+        def cp = sourceSets.main.compileClasspath.asPath
+        ['net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer', 'net.minecraft.client.renderer.GameRenderer',
+         'net.minecraft.client.Camera', 'net.minecraft.client.MouseHandler',
+         'net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer'].each {
+            javap.run(System.out, System.err, ['-p', '-s', '-cp', cp, it] as String[])
+        }
+        System.out.flush()
+    }
+}
+tasks.named('compileJava') { finalizedBy 'signaturen' }

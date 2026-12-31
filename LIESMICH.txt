@@ -1,0 +1,19 @@
+TASCHENHANDY 0.32 (Fabric, Minecraft 26.3) - noch nicht kompiliert oder getestet
+
+JAR BAUEN: Ordner inkl. .github in ein GitHub-Repository hochladen > Actions > "JAR bauen" >
+Artifacts "taschenhandy-jar". Mit Fabric API in den mods-Ordner.
+
+ANMELDEN: Handy > Konto > E-Mail und Passwort von der Website. Adden geht im Spiel (Kontakte) und auf der Website.
+Anrufe im Spiel: siehe unten.
+config/taschenhandy-web.json enthaelt deinen Anmeldeschluessel: nicht weitergeben.
+videos.sql: einmal in Supabase ausfuehren, sonst gehen geteilte Aufnahmen nicht.
+
+spiele.sql: einmal in Supabase ausfuehren (nach gruppen.sql), sonst geht Uno nicht.
+
+0.30: update.sql einmal in Supabase ausfuehren.
+
+0.31: update31.sql einmal in Supabase ausfuehren (nach update.sql).
+
+0.32 ANRUFE: anrufe.sql (schon ausgefuehrt), TURN-Zugang in der Tabelle handy_relay. Braucht Edge oder Chrome und ein Mikrofon.
+Nur Kontakte, alles ueber den TURN-Server (keine IP beim Gegenueber). FaceTime: im Anruf auf FaceTime.
+Qualitaet unter Einstellungen. TURN-Zugang niemals auf GitHub hochladen.
