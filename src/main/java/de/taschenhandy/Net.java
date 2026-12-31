@@ -275,10 +275,10 @@ public final class Net {
             });
         });
     }
+   
+    public static void startCall(String to) { de.taschenhandy.Call.start(to); }
 
-    public static void startCall(String to) { Call.start(to); }
-
-    public static void answer(boolean accept) { Call.answer(accept); }
+        public static void answer(boolean accept) { de.taschenhandy.Call.answer(accept); }
 
     public static void tick(Minecraft mc) {
         if (++ticks % 1200 == 0) purge();
